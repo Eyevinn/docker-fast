@@ -112,6 +112,11 @@ The following environment variables can be set:
   - `HEVC`: HEVC codec with stereo (2)
 - `OPTS_VTT_BASE_PATH`: Base path for vtt dummy and slice endpoints (default: `/vtt`)
 - `OPTS_STITCH_ENDPOINT`: [Stitch endpoint](https://github.com/Eyevinn/lambda-stitch) used for stitching prerolls in VODs
+- `OPTS_AD_BREAK_ENABLED`: Enable ad breaks as HLS interstitials (default: false). When enabled, `OPTS_AD_SERVER_URI` must be set to an absolute http/https URL or the engine fails to start.
+- `OPTS_AD_SERVER_URI`: Absolute http/https URL of the ad server used to fill ad breaks. Required when `OPTS_AD_BREAK_ENABLED` is true.
+- `OPTS_AD_SLATE_URI`: URI to the slate shown when an ad break cannot be filled.
+- `OPTS_AD_SLATE_DURATION_MS`: Duration of the ad break slate in milliseconds.
+- `OPTS_AD_SLATE_REPETITIONS`: Number of times the ad break slate is repeated.
 
 ### Advanced Audio
 
