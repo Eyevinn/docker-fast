@@ -1,4 +1,5 @@
 import { ChannelEngine } from 'eyevinn-channel-engine';
+import { buildAdBreakOpts } from './ad_break';
 import { PluginFactory } from './plugin_factory';
 import {
   absolutizeMasterVariants,
@@ -103,6 +104,12 @@ try {
     ? process.env.OPTS_VTT_BASE_PATH
     : `/vtt`;
 
+  // Only attach `adBreak` when OPTS_AD_BREAK_ENABLED is truthy; otherwise the key
+  // is omitted entirely so the default-off manifest output is unchanged. When it
+  // is enabled with a missing/invalid ad server URI the engine constructor throws
+  // and the try/catch below surfaces it and exits non-zero (fail fast).
+  const adBreak = buildAdBreakOpts();
+
   const engine = new ChannelEngine(plugin.newAssetManager(), {
     heartbeat,
     defaultSlateUri,
@@ -113,7 +120,8 @@ try {
     vttBasePath,
     alwaysNewSegments: true,
     channelManager: plugin.newChannelManager(useDemuxedAudio, useVTTSubtitles),
-    streamSwitchManager: plugin.newStreamSwitchManager()
+    streamSwitchManager: plugin.newStreamSwitchManager(),
+    ...(adBreak ? { adBreak } : {})
   });
   engine.start();
   engine.listen(process.env.PORT || 8000);
