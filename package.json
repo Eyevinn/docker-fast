@@ -63,7 +63,7 @@
     "@eyevinn/schedule-service-adapter": "^0.4.1",
     "eyevinn-channel-engine": "5.2.0",
     "finalhandler": "^1.2.0",
-    "node-fetch": "^2.6.5",
+    "node-fetch": "^2.6.7",
     "serve-static": "^1.16.0",
     "uuidv4": "^6.2.13"
   }
